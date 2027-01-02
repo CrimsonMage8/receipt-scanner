@@ -14,8 +14,9 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <style>
-:root{color-scheme:dark;--bg:#14342b;--deep:#0c231d;--ink:#f7f5ee;--soft:#b9cdc4;--go:#ffd84d;--goink:#1d1a05;
+:root{color-scheme:dark;--bg:#14342b;--deep:#0c231d;--ink:#f7f5ee;--soft:#b9cdc4;--go:#ffd84d;--goink:#1d1a05;--paper:#f7f5ee;--print:#14342b;
   --t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
+html[data-dark]{--bg:#000;--deep:#1a1a1a;--ink:#f2f2f2;--soft:#a3a3a3;--go:#e0b92f;--paper:#2b2b2b;--print:#d6d6d6}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -31,8 +32,9 @@ button:disabled{opacity:.45}
 .row{display:flex;gap:10px}.row>*{flex:1}
 input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 #home{padding-top:calc(var(--t) + 32px)}
-#home .art{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
-#home svg{height:100%;max-height:360px;max-width:100%}
+#home .art{padding:14px 0;flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+#dark{height:100%;max-height:360px;padding:0;background:none;border-radius:20px}
+#home svg{height:100%;max-width:100%;display:block}
 #tip{font-size:15px;background:var(--deep);border-radius:14px;padding:12px 14px;margin-top:10px}
 #cam{background:#000;padding-inline:0}
 .stage{flex:1;position:relative;min-height:0;overflow:hidden}
@@ -53,21 +55,22 @@ h2{font-size:22px;margin:0}
 #pages figure{flex:0 0 100%;height:100%;margin:0;scroll-snap-align:center;position:relative;display:flex;align-items:center;justify-content:center}
 #pages img{max-width:100%;max-height:100%;box-shadow:0 8px 30px #0007;background:#fff}
 #pages figcaption{position:absolute;left:8px;right:8px;bottom:8px;display:flex;justify-content:space-between}
-#pages figcaption button{background:#0c231de6;min-height:44px;font-size:15px;padding:8px 14px}
+#pages figcaption button{background:var(--deep);min-height:44px;font-size:15px;padding:8px 14px}
 label.f{display:block;font-size:14px;color:var(--soft)}
 label.f input{display:block;width:100%;margin-top:3px;font:inherit;font-size:17px;min-height:46px;border:0;border-radius:12px;padding:8px 12px;background:var(--deep);color:var(--ink)}
 #msg{position:fixed;left:16px;right:16px;top:calc(var(--t) + 12px);background:#fff;color:#111;border-radius:14px;padding:12px 16px;z-index:9;box-shadow:0 6px 24px #0008}
 </style>
+<script>try{if(localStorage.dark==="1")document.documentElement.dataset.dark=""}catch{}</script>
 </head>
 <body>
 <section id="home">
   <h1>Receipt Scanner</h1>
   <p>Point, scan, save as a PDF.</p>
-  <div class="art" aria-hidden="true">
-    <svg viewBox="0 0 240 300"><path d="M52 24h136v244l-11.300-9-11.300 9-11.300-9-11.300 9-11.300-9-11.400 9-11.300-9-11.300 9-11.300-9-11.300 9-11.300-9-11.600 9z" fill="#f7f5ee"/>
-    <g fill="#14342b"><rect x="84" y="46" width="72" height="11" rx="2"/><g opacity=".55"><rect x="70" y="80" width="56" height="6"/><rect x="152" y="80" width="20" height="6"/><rect x="70" y="100" width="42" height="6"/><rect x="152" y="100" width="20" height="6"/><rect x="70" y="120" width="62" height="6"/><rect x="152" y="120" width="20" height="6"/></g><rect x="70" y="150" width="102" height="2"/><rect x="70" y="166" width="36" height="11"/><rect x="138" y="166" width="34" height="11"/></g>
-    <g fill="#14342b"><rect x="76" y="202" width="4" height="30"/><rect x="84" y="202" width="8" height="30"/><rect x="96" y="202" width="3" height="30"/><rect x="103" y="202" width="6" height="30"/><rect x="114" y="202" width="3" height="30"/><rect x="121" y="202" width="9" height="30"/><rect x="134" y="202" width="4" height="30"/><rect x="143" y="202" width="7" height="30"/><rect x="154" y="202" width="4" height="30"/><rect x="162" y="202" width="4" height="30"/></g>
-    <g fill="none" stroke="#ffd84d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M30 44V6h38M210 44V6h-38M30 256v38h38M210 256v38h-38"/></g></svg>
+  <div class="art">
+    <button id="dark" aria-label="Dark mode" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 240 300"><path d="M52 24h136v244l-11.300-9-11.300 9-11.300-9-11.300 9-11.300-9-11.400 9-11.300-9-11.300 9-11.300-9-11.300 9-11.300-9-11.600 9z" fill="var(--paper)"/>
+    <g fill="var(--print)"><rect x="84" y="46" width="72" height="11" rx="2"/><g opacity=".55"><rect x="70" y="80" width="56" height="6"/><rect x="152" y="80" width="20" height="6"/><rect x="70" y="100" width="42" height="6"/><rect x="152" y="100" width="20" height="6"/><rect x="70" y="120" width="62" height="6"/><rect x="152" y="120" width="20" height="6"/></g><rect x="70" y="150" width="102" height="2"/><rect x="70" y="166" width="36" height="11"/><rect x="138" y="166" width="34" height="11"/></g>
+    <g fill="var(--print)"><rect x="76" y="202" width="4" height="30"/><rect x="84" y="202" width="8" height="30"/><rect x="96" y="202" width="3" height="30"/><rect x="103" y="202" width="6" height="30"/><rect x="114" y="202" width="3" height="30"/><rect x="121" y="202" width="9" height="30"/><rect x="134" y="202" width="4" height="30"/><rect x="143" y="202" width="7" height="30"/><rect x="154" y="202" width="4" height="30"/><rect x="162" y="202" width="4" height="30"/></g>
+    <g fill="none" stroke="var(--go)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M30 44V6h38M210 44V6h-38M30 256v38h38M210 256v38h-38"/></g></svg></button>
   </div>
   <div class="stack">
     <button class="go" id="scan">Scan a receipt</button>

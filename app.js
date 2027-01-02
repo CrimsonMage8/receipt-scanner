@@ -146,6 +146,12 @@ let sure = 0;
 const calm = () => { sure = 0; $('fresh').textContent = 'New receipt'; };
 function reset() { build++; pages = []; pdf = null; shot = null; calm(); $('store').value = $('total').value = ''; $('pages').replaceChildren(); show('home'); }
 
+/* tap the receipt on the home screen for dark mode */
+const root = document.documentElement;
+const paint = () => { const on = 'dark' in root.dataset; $('dark').setAttribute('aria-pressed', on); document.querySelector('meta[name=theme-color]').content = on ? '#000000' : '#14342b'; };
+$('dark').onclick = () => { root.toggleAttribute('data-dark'); paint(); try { localStorage.dark = 'dark' in root.dataset ? '1' : '0'; } catch {} };
+paint();
+
 $('scan').onclick = $('more').onclick = openCam;
 $('camx').onclick = () => { stopCam(); show(pages.length ? 'done' : 'home'); };
 $('shot').onclick = snap;
